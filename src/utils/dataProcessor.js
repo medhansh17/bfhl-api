@@ -60,7 +60,7 @@ const processData = (inputArray) => {
 const createAlternatingCapsString = (charArray) => {
   return charArray
     .map((char, index) => {
-      return index % 2 === 0 ? char.toLowerCase() : char.toUpperCase();
+      return index % 2 === 0 ? char.toUpperCase() : char.toLowerCase();
     })
     .join("");
 };
