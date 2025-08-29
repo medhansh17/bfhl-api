@@ -6,7 +6,6 @@ const bfhlRoutes = require("./routes/bfhlRoutes");
 
 const app = express();
 
-// Middleware
 app.use(helmet());
 app.use(morgan("combined"));
 app.use(
@@ -19,10 +18,8 @@ app.use(
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
 app.use("/", bfhlRoutes);
 
-// Health check endpoint
 app.get("/health", (req, res) => {
   res.status(200).json({
     status: "OK",
@@ -31,7 +28,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-// 404 handler
 app.use("*", (req, res) => {
   res.status(404).json({
     is_success: false,
@@ -39,7 +35,6 @@ app.use("*", (req, res) => {
   });
 });
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({

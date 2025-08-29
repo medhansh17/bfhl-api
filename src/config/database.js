@@ -1,6 +1,5 @@
 const { Pool } = require("pg");
 
-// Database configuration
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl:
@@ -9,7 +8,6 @@ const pool = new Pool({
       : false,
 });
 
-// Test database connection
 const testConnection = async () => {
   try {
     const client = await pool.connect();
@@ -20,12 +18,10 @@ const testConnection = async () => {
   }
 };
 
-// Initialize database tables (optional - for logging requests)
 const initializeDatabase = async () => {
   try {
     const client = await pool.connect();
 
-    // Create requests table for logging (optional)
     await client.query(`
             CREATE TABLE IF NOT EXISTS api_requests (
                 id SERIAL PRIMARY KEY,
@@ -45,7 +41,6 @@ const initializeDatabase = async () => {
   }
 };
 
-// Log API request to database (optional)
 const logRequest = async (requestData, responseData) => {
   try {
     const client = await pool.connect();

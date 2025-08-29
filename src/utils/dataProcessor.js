@@ -9,7 +9,6 @@ const processData = (inputArray) => {
   inputArray.forEach((item) => {
     const itemStr = String(item);
 
-    // Check if it's a number
     if (/^\d+$/.test(itemStr)) {
       const num = parseInt(itemStr);
       numbersSum += num;
@@ -19,18 +18,13 @@ const processData = (inputArray) => {
       } else {
         oddNumbers.push(itemStr);
       }
-    }
-    // Check if it's alphabetic (single or multiple characters)
-    else if (/^[a-zA-Z]+$/.test(itemStr)) {
+    } else if (/^[a-zA-Z]+$/.test(itemStr)) {
       alphabets.push(itemStr.toUpperCase());
-      // Store individual characters for concatenation
+
       for (const char of itemStr) {
         alphabetChars.push(char.toLowerCase());
       }
-    }
-    // Everything else is special character
-    else {
-      // Handle mixed strings (like containing both letters and special chars)
+    } else {
       let hasAlpha = false;
       let hasSpecial = false;
 
@@ -51,7 +45,6 @@ const processData = (inputArray) => {
     }
   });
 
-  // Create concatenated string with alternating caps in reverse order
   const concatString = createAlternatingCapsString(alphabetChars.reverse());
 
   return {

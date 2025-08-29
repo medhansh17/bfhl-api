@@ -10,7 +10,6 @@ app.listen(PORT, () => {
 
 const { testConnection, initializeDatabase } = require("./src/config/database");
 
-// Initialize database on startup
 (async () => {
   await testConnection();
   await initializeDatabase();
